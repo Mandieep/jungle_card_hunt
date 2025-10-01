@@ -39,6 +39,8 @@ body {
 body { scrollbar-width: none; }
 body::-webkit-scrollbar { width: 0; height: 0; }
 
+/* removed jungle overlay */
+
 .app { 
   min-height: 100%;
   display: grid; 
@@ -95,14 +97,13 @@ body::-webkit-scrollbar { width: 0; height: 0; }
   --card-size: 120px;
   display: grid; gap: 12px; 
   grid-template-columns: repeat(var(--cols), var(--card-size));
-  justify-content: center; align-content: start; 
-  margin: 0 auto; width: 100%; min-height: 200px;
+  justify-content: center; align-content: center; 
+  margin: 0 auto; width: 100%; height: 100%;
   position: relative;
   z-index: 1;
-  background: rgba(255, 255, 255, 0.1);
+  background: transparent;
   border-radius: 20px;
   padding: 20px;
-  border: 2px dashed rgba(0, 0, 0, 0.1);
 }
 
 .fx-canvas {
