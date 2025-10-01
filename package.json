@@ -1,0 +1,17 @@
+{
+  "name": "jungle-card-hunt",
+  "version": "1.0.0",
+  "description": "A jungle-themed card hunting and matching game",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "build": "echo 'No build step required for static site'",
+    "dev": "python3 -m http.server 8080"
+  },
+  "keywords": ["jungle", "card", "hunt", "game", "matching", "safari"],
+  "author": "Mandeep Kaur",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

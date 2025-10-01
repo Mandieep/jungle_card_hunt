@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jungle Card Hunt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" role="application" aria-label="Jungle card hunting game">
+      <header class="app__header">
+        <h1 class="brand" aria-label="Game title">Jungle Card Hunt</h1>
+        <div class="controls" role="group" aria-label="Game controls">
+          <label class="control control--select">
+            <span>Grid</span>
+            <select id="grid-size" aria-label="Grid size">
+              <option value="4">4 x 4</option>
+              <option value="6">6 x 6</option>
+            </select>
+          </label>
+          <button id="reset-btn" class="btn" aria-label="Restart game">Restart</button>
+        </div>
+      </header>
+
+      <section class="hud" aria-live="polite">
+        <div class="stat">
+          <span class="stat__label">Score</span>
+          <span id="score" class="stat__value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Moves</span>
+          <span id="moves" class="stat__value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Time</span>
+          <span id="time" class="stat__value">00:00</span>
+        </div>
+      </section>
+
+      <main>
+        <div id="grid" class="grid" aria-label="Card grid" role="grid"></div>
+        <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+        
+      </main>
+
+      <footer class="app__footer">
+        <p>Match all pairs with the fewest moves. Keyboard friendly: use arrows, Enter/Space.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
