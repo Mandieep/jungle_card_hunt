@@ -7,6 +7,15 @@
   const gridSizeSelect = document.getElementById('grid-size');
   const fxCanvas = document.getElementById('fx');
 
+  // Debug: Check if elements are found
+  console.log('Grid element:', gridEl);
+  console.log('Score element:', scoreEl);
+  console.log('Moves element:', movesEl);
+  console.log('Time element:', timeEl);
+  console.log('Reset button:', resetBtn);
+  console.log('Grid size select:', gridSizeSelect);
+  console.log('FX canvas:', fxCanvas);
+
   /** State */
   let symbolsPool = [
     '🐯','🦁','🐘','🦒','🦏','🦛','🦓','🦘','🐒','🦧','🦜','🦚','🐦','🦅','🦉','🦇','🐍','🐢','🦎','🐸','🦋','🐛','🦗','🕷️','🦂','🐊','🦕','🦖','🐅','🐆','🦌','🐗','🐃','🐂','🐄','🐪','🐫','🦙','🦏','🐘'
@@ -152,8 +161,11 @@
   }
 
   function renderGrid(size, deck) {
+    console.log('renderGrid called with size:', size, 'deck length:', deck.length);
+    console.log('Grid element before render:', gridEl);
     gridEl.style.setProperty('--cols', String(size));
     gridEl.innerHTML = '';
+    console.log('Grid cleared, creating cards...');
     deck.forEach((card, idx) => {
       const cardEl = document.createElement('button');
       cardEl.className = 'card';
@@ -168,6 +180,7 @@
       `;
       gridEl.appendChild(cardEl);
     });
+    console.log('Cards created, grid children count:', gridEl.children.length);
     fitGridToViewport(size);
   }
 
@@ -314,6 +327,7 @@
   }
 
   function init(size) {
+    console.log('Initializing game with size:', size);
     // reset state
     firstFlippedCard = null;
     isBoardLocked = false;
@@ -325,8 +339,11 @@
     stopTimer();
 
     const deck = createDeck(size);
+    console.log('Created deck:', deck.length, 'cards');
     renderGrid(size, deck);
+    console.log('Rendered grid');
     bindEvents(size, deck);
+    console.log('Bound events');
 
     // Focus first card for keyboard users
     setTimeout(() => {
